@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12355b">
+  <meta name="description" content="GBU Resolve — Gautam Buddha University's secure student grievance and ticket tracking portal.">
+  <title>GBU Resolve | Student Grievance Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <div id="progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#home" data-route="home" aria-label="GBU Resolve home">
+        <span class="seal"><img src="gbu-logo.png" alt=""></span>
+        <span><strong>GBU Resolve</strong><small>Student Grievance Portal</small></span>
+      </a>
+      <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="mainNav" aria-label="Primary navigation">
+        <button data-route="home" class="active">Home</button>
+        <button data-route="submit">Submit Grievance</button>
+        <button data-route="track">Track Grievance</button>
+        <button data-route="admin">Admin Login</button>
+      </nav>
+      <div class="header-actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Switch colour theme">Moon</button>
+        <button id="helpBtn" class="icon-btn help-icon" type="button" aria-label="Open GBU Assist">?</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section id="home" class="view active" aria-labelledby="homeTitle">
+      <div class="hero shell">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Secure <i>•</i> Transparent <i>•</i> Student-Focused</span>
+          <h1 id="homeTitle">Every concern deserves a <em>clear resolution.</em></h1>
+          <p>Submit your grievance securely, receive a unique ticket ID, and track verified updates from submission to closure.</p>
+          <div class="actions">
+            <button class="primary" data-route="submit">Submit a Grievance <span aria-hidden="true">→</span></button>
+            <button class="secondary" data-route="track">Track Your Grievance</button>
+          </div>
+          <ul class="trust-list" aria-label="Portal benefits">
+            <li>Privacy protected</li><li>Ticket-based tracking</li><li>Verified updates</li>
+          </ul>
+        </div>
+        <aside class="help-card reveal" id="tiltCard" aria-labelledby="helpTitle">
+          <div class="help-card-icon" aria-hidden="true">✓</div>
+          <span class="eyebrow">Student support</span>
+          <h2 id="helpTitle">How GBU Resolve Helps</h2>
+          <ul class="benefit-list">
+            <li><span>01</span><div><strong>Secure submission</strong><small>Your details are restricted to authorised staff.</small></div></li>
+            <li><span>02</span><div><strong>Unique ticket tracking</strong><small>Every grievance receives a reference number.</small></div></li>
+            <li><span>03</span><div><strong>Timely status updates</strong><small>Follow progress without repeated office visits.</small></div></li>
+            <li><span>04</span><div><strong>Transparent history</strong><small>View a verified timeline through resolution.</small></div></li>
+          </ul>
+          <div class="visually-hidden" aria-hidden="true">
+            <span id="slaRate"></span><span id="sPending"></span><span id="sProgress"></span><span id="sResolved"></span><span id="homeChart"></span>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section shell reveal" aria-labelledby="worksTitle">
+        <div class="section-head"><span class="eyebrow">A simple, accountable process</span><h2 id="worksTitle">How It Works</h2><p>Four clear steps take your concern from submission to closure.</p></div>
+        <ol class="workflow-grid">
+          <li><span>1</span><h3>Submit Your Grievance</h3><p>Describe the issue and provide the required details.</p></li>
+          <li><span>2</span><h3>Receive a Ticket ID</h3><p>Get a unique reference number after submission.</p></li>
+          <li><span>3</span><h3>Track Progress</h3><p>Check the current status and view verified updates.</p></li>
+          <li><span>4</span><h3>Resolution and Closure</h3><p>Receive the final response when the grievance is resolved.</p></li>
+        </ol>
+      </section>
+
+      <section class="section section-tint" aria-labelledby="categoriesTitle">
+        <div class="shell">
+          <div class="section-head"><span class="eyebrow">Route your concern correctly</span><h2 id="categoriesTitle">Grievance Categories</h2></div>
+          <div class="category-grid">
+            <article><span aria-hidden="true">A</span><h3>Academic</h3><p>Classes, attendance, faculty, curriculum, and academic records.</p></article>
+            <article><span aria-hidden="true">E</span><h3>Examination</h3><p>Schedules, admit cards, evaluation, results, and marks.</p></article>
+            <article><span aria-hidden="true">H</span><h3>Hostel & Campus</h3><p>Residence, mess, sanitation, safety, and infrastructure.</p></article>
+            <article><span aria-hidden="true">S</span><h3>Student Services</h3><p>Fees, scholarships, IT services, portals, and administration.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell support-grid" aria-label="Support and frequently asked questions">
+        <article class="support-card">
+          <span class="eyebrow">Need guidance?</span><h2>Student Support</h2>
+          <p>Use GBU Assist for portal guidance, or contact the relevant university office for urgent institutional support.</p>
+          <button class="secondary" id="homeHelpBtn" type="button">Open GBU Assist</button>
+        </article>
+        <div class="faq-list">
+          <span class="eyebrow">Common questions</span><h2>Frequently Asked Questions</h2>
+          <details><summary>How will I know my grievance was submitted?</summary><p>A confirmation screen displays your unique ticket ID immediately after successful submission.</p></details>
+          <details><summary>Who can view my grievance?</summary><p>Only authorised university staff can access the details required to investigate and respond.</p></details>
+          <details><summary>How do I check the latest status?</summary><p>Open Track Grievance and use your ticket ID with the same email address used during submission.</p></details>
+        </div>
+      </section>
+    </section>
+
+    <section id="submit" class="view" aria-labelledby="submitTitle">
+      <div class="page-head shell">
+        <div><span class="eyebrow">Secure grievance submission</span><h1 id="submitTitle">Tell us how we can help.</h1><p>Provide accurate details so your concern reaches the right university team. Required fields are marked with <span aria-hidden="true">*</span>.</p></div>
+        <div class="privacy-card"><span aria-hidden="true">✓</span><div><strong>Privacy protected</strong><small>Visible only to authorised university staff.</small></div></div>
+      </div>
+      <form id="grievanceForm" class="form-card shell" novalidate>
+        <div class="steps" aria-label="Submission progress"><span class="active">1. Student details</span><span>2. Grievance details</span><span>3. Review & submit</span></div>
+        <div class="smart-strip"><span id="draftState">Draft auto-save is on</span><span id="qualityText">Description quality: 0%</span></div>
+        <div class="quality" aria-hidden="true"><i id="qualityBar"></i></div>
+
+        <fieldset>
+          <legend>Student Details</legend>
+          <p class="field-intro">Use the university details associated with your student record.</p>
+          <div class="form-grid">
+            <label>Full Name <span>*</span><input name="student_name" required maxlength="120" autocomplete="name" placeholder="Enter your full name"><small>As shown on your university record.</small></label>
+            <label>University Roll Number <span>*</span><input name="enrollment_no" required maxlength="50" autocomplete="off" placeholder="Enter your roll number"></label>
+            <label>University Email Address <span>*</span><input name="student_email" required type="email" autocomplete="email" placeholder="name.student@gbu.ac.in"><small>Updates will be sent to this address.</small></label>
+            <label>Department or School <span>*</span><select name="department" required><option value="">Select your department</option><option>School of ICT</option><option>School of Management</option><option>School of Engineering</option><option>School of Law</option><option>School of Architecture</option><option>School of Biotechnology</option><option>School of Humanities</option><option>University Administration</option></select></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Grievance Details</legend>
+          <p class="field-intro">Choose the closest category and describe the outcome you are seeking.</p>
+          <div class="form-grid">
+            <label>Grievance Category <span>*</span><select name="category" required id="categorySelect"><option value="">Choose a category</option><option>Academic</option><option>Examination</option><option>Hostel</option><option>Fees & Scholarship</option><option>Infrastructure</option><option>IT Services</option><option>Safety & Conduct</option><option>Other</option></select></label>
+            <label>Priority <span>*</span><select name="priority" required><option>Medium</option><option>Low</option><option>High</option><option>Urgent</option></select><small>Use Urgent only for time-critical matters.</small></label>
+            <label class="wide">Subject <span>*</span><input name="subject" required maxlength="180" placeholder="Summarise your concern in one clear sentence"><small id="categoryHint">A category suggestion will appear as you type.</small></label>
+            <label class="wide">Describe Your Grievance <span>*</span><textarea name="description" required minlength="20" maxlength="4000" rows="7" placeholder="Include relevant dates, location, impact, and the outcome you are requesting."></textarea><small class="count"><span id="charCount">0</span>/4000 characters</small></label>
+          </div>
+        </fieldset>
+
+        <div id="formError" class="form-alert hidden" role="alert"></div>
+        <label class="consent"><input type="checkbox" required><span>I confirm that the information provided is accurate to the best of my knowledge.</span></label>
+        <div class="form-actions"><button type="reset" class="secondary">Clear Form</button><button type="submit" class="primary">Review & Submit <span aria-hidden="true">→</span></button></div>
+      </form>
+      <div id="submissionResult" class="result-card shell hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="track" class="view" aria-labelledby="trackTitle">
+      <div class="track-wrap shell">
+        <div class="track-copy"><span class="eyebrow">Secure ticket tracking</span><h1 id="trackTitle">Track your grievance.</h1><p>Enter your ticket ID and the university email used during submission to view verified progress.</p>
+          <ul class="check-list"><li>Current status</li><li>Submission and target dates</li><li>Chronological update history</li></ul>
+        </div>
+        <form id="trackForm" class="track-form">
+          <h2>Find Your Grievance</h2>
+          <p>Your details are used only to verify access to this ticket.</p>
+          <label>Ticket ID <span>*</span><input name="ticket" required autocomplete="off" placeholder="GBU-2026-A1B2C3"></label>
+          <label>University Email Address <span>*</span><input name="email" required type="email" autocomplete="email" placeholder="you@gbu.ac.in"></label>
+          <button class="primary">Track Grievance</button>
+        </form>
+      </div>
+      <div id="trackResult" class="shell hidden" aria-live="polite"></div>
+    </section>
+
+    <section id="admin" class="view" aria-labelledby="adminTitle">
+      <div id="adminLogin" class="login-wrap shell">
+        <div><span class="eyebrow">Authorised staff only</span><h1 id="adminTitle">Grievance resolution workspace.</h1><p>Securely review, prioritise, update, and resolve student grievances.</p><div class="security-note"><strong>Protected access</strong><span>Sign-in activity is restricted to authorised university personnel.</span></div><div class="demo-access"><span class="eyebrow">Demo Access</span><h2>Explore the admin dashboard</h2><p>Use the following credentials:</p><dl><div><dt>Email</dt><dd><code>admin@gbu.ac.in</code></dd></div><div><dt>Password</dt><dd><code>Admin@123</code></dd></div></dl><small>For demonstration purposes only.</small></div></div>
+        <form id="loginForm" class="login-card">
+          <span class="seal large"><img src="gbu-logo.png" alt="Gautam Buddha University logo"></span>
+          <div><h2>Admin Login</h2><p>Enter your authorised credentials.</p></div>
+          <label>Email Address<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<div class="password-wrap"><input id="adminPassword" name="password" type="password" autocomplete="current-password" required><button id="passwordToggle" type="button" aria-label="Show password">Show</button></div></label>
+          <button class="primary">Sign In Securely</button>
+          <p id="loginMessage" class="error-text" role="alert"></p>
+        </form>
+      </div>
+
+      <div id="adminDashboard" class="dashboard hidden">
+        <div class="dash-head shell"><div><span class="eyebrow">Administration</span><h1>Resolution Overview</h1><p>Monitor workload and act on priority cases.</p></div><button id="logoutBtn" class="secondary">Log Out</button></div>
+        <div class="metrics shell">
+          <article><span>Total tickets</span><strong id="mAll">0</strong><small>Current workload</small></article>
+          <article><span>Submitted</span><strong id="mPending">0</strong><small>Awaiting review</small></article>
+          <article><span>In progress</span><strong id="mProgress">0</strong><small>Active cases</small></article>
+          <article><span>Resolved</span><strong id="mResolved">0</strong><small>Completed cases</small></article>
+        </div>
+        <div class="analytics shell">
+          <section class="surface"><div class="panel-title"><div><h2>Status Distribution</h2><small>Updated from current records</small></div></div><div id="dashChart" class="donut-wrap"></div></section>
+          <section class="surface insight"><span>Operational guidance</span><h2>Prioritise urgent and ageing tickets.</h2><p>Use filters and status indicators to focus the queue while preserving case context.</p></section>
+        </div>
+        <div class="workbench shell">
+          <aside class="surface"><h2>Filters</h2><button class="filter active" data-status="">All tickets</button><button class="filter" data-status="Urgent">Urgent priority</button><button class="filter" data-status="Pending">Submitted</button><button class="filter" data-status="In Progress">In progress</button><button class="filter" data-status="Resolved">Resolved</button></aside>
+          <section class="ticket-board surface"><div class="board-tools"><div><h2>Ticket Queue</h2><span id="queueCount">0 items</span></div><div class="board-actions"><button id="exportCsv" class="secondary">Export CSV</button><label class="search-label"><span class="visually-hidden">Search tickets</span><input id="adminSearch" placeholder="Search ticket, student, or subject"></label></div></div><div id="ticketTable" class="table-wrap"></div></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand"><span class="seal"><img src="gbu-logo.png" alt=""></span><div><strong>GBU Resolve</strong><p>Gautam Buddha University Student Grievance Portal</p></div></div>
+      <nav aria-label="Footer navigation"><button data-route="submit">Submit Grievance</button><button data-route="track">Track Grievance</button><button id="footerHelpBtn">Accessibility & Help</button></nav>
+      <div><strong>Privacy & Security</strong><p>Your grievance details are available only to authorised university personnel.</p></div>
+    </div>
+    <div class="footer-bottom shell"><span>© 2026 Gautam Buddha University</span><span>Secure • Accessible • Student-Focused</span></div>
+  </footer>
+
+  <button id="chatFab" class="chat-fab" type="button"><span aria-hidden="true">?</span><span>GBU Assist</span></button>
+  <aside id="chatPanel" class="chat-panel hidden" aria-live="polite" aria-label="GBU Assist">
+    <header><div><strong>GBU Assist</strong><small>Portal guidance</small></div><button id="chatClose" type="button" aria-label="Close GBU Assist">×</button></header>
+    <div id="chatMessages" class="chat-messages"><div class="bot-msg">Hello. Choose a common question or type your own.</div></div>
+    <div id="quickPrompts" class="quick-prompts"></div>
+    <form id="chatForm"><label class="visually-hidden" for="chatInput">Ask a question</label><input id="chatInput" placeholder="Ask about tickets, privacy, or status"><button aria-label="Send question">→</button></form>
+  </aside>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

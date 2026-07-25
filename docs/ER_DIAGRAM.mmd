@@ -1,0 +1,45 @@
+erDiagram
+  USERS ||--o{ GRIEVANCES : assigned_to
+  GRIEVANCES ||--o{ TICKET_EVENTS : has
+  GRIEVANCES ||--o{ ATTACHMENTS : includes
+  GRIEVANCES ||--o{ NOTIFICATIONS : triggers
+  USERS {
+    int id PK
+    string email UK
+    string full_name
+    string password_hash
+    string role
+    string department
+  }
+  GRIEVANCES {
+    int id PK
+    string ticket_id UK
+    string student_email
+    string enrollment_no
+    string category
+    string priority
+    string status
+    datetime due_at
+  }
+  TICKET_EVENTS {
+    int id PK
+    int grievance_id FK
+    string event_type
+    string from_status
+    string to_status
+    string note
+  }
+  ATTACHMENTS {
+    int id PK
+    int grievance_id FK
+    string original_name
+    string mime_type
+    int size_bytes
+  }
+  NOTIFICATIONS {
+    int id PK
+    int grievance_id FK
+    string channel
+    string recipient
+    string status
+  }

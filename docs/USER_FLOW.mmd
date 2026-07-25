@@ -1,0 +1,18 @@
+flowchart TD
+  A[Student opens portal] --> B{New or existing grievance?}
+  B -->|New| C[Complete grievance form]
+  C --> D[Validate input]
+  D --> E[Generate unique Ticket ID]
+  E --> F[Store grievance + event]
+  F --> G[Queue confirmation email]
+  G --> H[Show Ticket ID]
+  B -->|Existing| I[Enter Ticket ID + email]
+  I --> J{Matching ticket?}
+  J -->|Yes| K[Show status + timeline]
+  J -->|No| L[Show privacy-safe error]
+  M[Admin login] --> N[Dashboard queue]
+  N --> O[Search/filter ticket]
+  O --> P[Update status + note]
+  P --> Q[Write audit event]
+  Q --> R[Queue status email]
+  R --> K
