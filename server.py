@@ -114,6 +114,8 @@ class Handler(SimpleHTTPRequestHandler):
         return str(STATIC_DIR / parsed.lstrip("/"))
 
     def end_headers(self) -> None:
+        if urlparse(self.path).path in {"/", "/index.html", "/styles.css", "/app.js", "/sw.js"}:
+            self.send_header("Cache-Control", "no-cache, must-revalidate")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")

@@ -35,11 +35,12 @@ function chat(text){const m=$('#chatMessages');m.insertAdjacentHTML('beforeend',
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 
 // Accessible navigation and production interaction refinements.
-const menuBtn=$('#menuBtn'),mainNav=$('#mainNav');
-function closeMenu(){mainNav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open navigation')}
-menuBtn.onclick=()=>{const open=mainNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation')};
+const menuBtn=$('#menuBtn'),mainNav=$('#mainNav'),navBackdrop=$('#navBackdrop');
+function closeMenu(){mainNav.classList.remove('open');navBackdrop.classList.remove('show');document.body.classList.remove('nav-open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open navigation')}
+menuBtn.onclick=()=>{const open=mainNav.classList.toggle('open');navBackdrop.classList.toggle('show',open);document.body.classList.toggle('nav-open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation')};
+navBackdrop.onclick=closeMenu;
+addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu()});
 $$('[data-route]').forEach(button=>button.addEventListener('click',closeMenu));
-addEventListener('resize',()=>{if(innerWidth>768)closeMenu()});
 
 // Use clear text labels for the theme control.
 function syncThemeLabel(){const dark=document.documentElement.dataset.theme==='dark';$('#themeBtn').textContent=dark?'Light':'Dark';$('#themeBtn').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')}
@@ -82,3 +83,20 @@ new MutationObserver(()=>{
   copy.onclick=async()=>{try{await navigator.clipboard.writeText(code.textContent.trim());toast('Ticket ID copied')}catch{toast('Select and copy the Ticket ID')}};
   actions.prepend(copy);
 }).observe($('#submissionResult'),{childList:true,subtree:true});
+
+// Cursor-reactive colour aura for pointer devices.
+if(matchMedia('(pointer:fine)').matches){
+  let cursorFrame;
+  addEventListener('pointermove',event=>{
+    cancelAnimationFrame(cursorFrame);
+    cursorFrame=requestAnimationFrame(()=>{
+      const hue=Math.round(195+(event.clientX/innerWidth)*95);
+      document.documentElement.style.setProperty('--cursor-x',event.clientX+'px');
+      document.documentElement.style.setProperty('--cursor-y',event.clientY+'px');
+      document.documentElement.style.setProperty('--cursor-hue',hue);
+      document.documentElement.style.setProperty('--cursor-opacity','.2');
+    });
+  },{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>document.documentElement.style.setProperty('--cursor-opacity','0'));
+  document.documentElement.addEventListener('mouseenter',()=>document.documentElement.style.setProperty('--cursor-opacity','.2'));
+}
